@@ -1,10 +1,13 @@
 package com.torneo.golf.model;
 
 import jakarta.persistence.*;
+import lombok.Data;
+
 import java.time.LocalDate;
 import java.util.Set;
 
 @Entity
+@Data
 @Table(name = "torneos")
 public class Torneo {
 

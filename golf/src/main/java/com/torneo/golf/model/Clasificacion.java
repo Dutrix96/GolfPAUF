@@ -1,10 +1,10 @@
 package com.torneo.golf.model;
 
 import jakarta.persistence.*;
-
-import java.util.Set;
+import lombok.Data;
 
 @Entity
+@Data
 @Table(name = "clasificaciones")
 public class Clasificacion {
 

@@ -1,10 +1,12 @@
 package com.torneo.golf.model;
 
 import jakarta.persistence.*;
+import lombok.Data;
 
-import java.util.Set;
+import java.util.*;
 
 @Entity
+@Data
 @Table(name = "jugadores")
 public class Jugador {
 
@@ -24,17 +26,28 @@ public class Jugador {
     @Column(nullable = false)
     private Integer handicap;
 
+    @Column(nullable = false)
+    private Double dineroAcumulado = 0.0;
+
     @OneToMany(mappedBy = "jugador")
     private Set<Clasificacion> clasificaciones;
 
+    @ManyToMany
+    @JoinTable(
+            name = "jugador_etiquetas",
+            joinColumns = @JoinColumn(name = "jugador_id"),
+            inverseJoinColumns = @JoinColumn(name = "etiqueta_id")
+    )
+    private Set<Etiqueta> etiquetas = new HashSet<>();
     public Jugador() {
     }
 
-    public Jugador(String nombre, String apellidos, String nacionalidad, Integer handicap) {
+    public Jugador(String nombre, String apellidos, String nacionalidad, Integer handicap, Double dineroAcumulado) {
         this.nombre = nombre;
         this.apellidos = apellidos;
         this.nacionalidad = nacionalidad;
         this.handicap = handicap;
+        this.dineroAcumulado = dineroAcumulado;
     }
 
     public Long getId() {
